@@ -60,7 +60,13 @@
   kind: university
 "HKUST":
   kind: university
+"IIT Kharagpur":
+  kind: university
 "Imperial College London":
+  kind: university
+"Indiana University":
+  kind: university
+"Ivy Tech Community College":
   kind: university
 "La Trobe University":
   kind: university
@@ -131,6 +137,8 @@
 "University of British Columbia":
   kind: university
 "University of Calicut":
+  kind: university
+"University of California":
   kind: university
 "University of Chicago":
   kind: university
@@ -205,6 +213,8 @@
 "CERN":
   kind: research
 "CIFAR":
+  kind: research
+"Council of Canadian Academies":
   kind: research
 "DFKI":
   kind: research
@@ -337,6 +347,8 @@
 "Irish Federation of University Teachers":
   kind: association
 "Jisc":
+  kind: association
+"Lilly Endowment":
   kind: association
 "Mitacs":
   kind: association
