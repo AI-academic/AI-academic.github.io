@@ -70,6 +70,7 @@ header_pages:
   - organizations.html
   - topics.html
   - search.html
+  - ai-register/index.html
   
 # Repository documentation: kept in the repo, not served as site URLs.
 exclude:
