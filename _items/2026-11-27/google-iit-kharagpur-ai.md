@@ -1,5 +1,5 @@
 ---
-title: "Google commits $5 million to IIT Kharagpur for AI research, teaching and campus compute"
+title: "Google commits $5 million to an Indian institute for AI research, teaching and campus compute"
 date: 2026-11-21
 briefing: 2026-11-27
 slug: google-iit-kharagpur-ai
