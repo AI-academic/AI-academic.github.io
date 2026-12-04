@@ -1,0 +1,379 @@
+---
+layout: page
+title: AI Register
+permalink: /ai-register/
+description: AI strategies, frameworks, policies and guidelines published by Canadian universities and university-level institutions.
+---
+<style>
+#reg-results{min-width:0}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid #2a7ae2;outline-offset:1px}
+</style>
+<style>
+  .jump-nav { margin: 1.4rem 0 1.6rem; padding-bottom: 1.1rem;
+              border-bottom: 2px solid rgba(128,128,128,.45); }
+  .jump-label { display: block; font-size: .75rem; letter-spacing: .09em;
+                text-transform: uppercase; opacity: .6; margin-bottom: .55rem; }
+
+  /* Single letters: fixed width so the row reads as a keypad. */
+  .az-bar { display: flex; flex-wrap: wrap; gap: .35rem .4rem;
+            font-size: 1.1rem; font-weight: 600; }
+  .az-bar a, .az-bar span { display: inline-block; min-width: 1.8em; text-align: center;
+                            padding: .18em .25em; border-radius: 4px; }
+  .az-bar a { border: 1px solid rgba(128,128,128,.35); text-decoration: none; }
+  .az-bar a:hover { background: rgba(128,128,128,.16); text-decoration: none; }
+  .az-bar span { opacity: .28; }
+
+  /* Named categories and topics, with their size alongside. */
+  .pill-bar { display: flex; flex-wrap: wrap; gap: .45rem .5rem; font-size: 1.05rem; }
+  .pill-bar a { display: inline-block; padding: .32em .85em; font-weight: 600;
+                border: 1px solid rgba(128,128,128,.35); border-radius: 999px;
+                text-decoration: none; }
+  .pill-bar a:hover { background: rgba(128,128,128,.16); text-decoration: none; }
+  .pill-bar .n { font-weight: 400; opacity: .6; }
+
+  .az-index p { margin: .35rem 0; }
+
+  /* Landing marker: whatever you jumped to says so until you click elsewhere. */
+  h2[id], h3[id], p[id] { scroll-margin-top: 1rem; }
+  h2[id]:target, h3[id]:target, p[id]:target {
+    background: rgba(255,214,0,.22); border-radius: 3px;
+    box-shadow: 0 0 0 .3rem rgba(255,214,0,.22);
+  }
+
+  .to-top { margin: .2rem 0 2rem; font-size: .8rem; }
+</style>
+
+<style>
+  /* This page needs more width than an article; the header and footer follow so the edges line up. */
+  .site-header .wrapper, .page-content .wrapper, .site-footer .wrapper { max-width: 1240px; }
+  .reg { --line: rgba(128,128,128,.32); --line-strong: rgba(128,128,128,.55); --tint: rgba(128,128,128,.09); --muted: .68; }
+  .reg-lede { max-width: 72ch; }
+  .reg-stats { display: flex; flex-wrap: wrap; gap: .4rem 2.2rem; margin: 1.1rem 0 1.2rem; }
+  .reg-stats b { display: block; font-size: 1.55rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .reg-stats span { font-size: .8rem; opacity: var(--muted); }
+  .reg details.reg-method { margin: .4rem 0; max-width: 78ch; }
+  .reg details.reg-method summary { cursor: pointer; font-weight: 600; }
+  .reg details.reg-method li { margin-bottom: .35rem; }
+
+  .reg-controls { margin: 1.2rem 0 .4rem; padding: .85rem; border: 1px solid var(--line); border-radius: 8px; background: var(--tint); }
+  .reg-controls label { display: block; font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; opacity: .75; margin-bottom: .2rem; }
+  .reg-controls input[type=search], .reg-controls select { width: 100%; padding: .5em .55em; font: inherit; font-size: .95rem; box-sizing: border-box;
+    border: 1px solid var(--line-strong); border-radius: 5px; background: transparent; color: inherit; }
+  .reg-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: .6rem .7rem; margin-top: .65rem; }
+  .reg-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; margin: .7rem 0 .2rem; font-size: .9rem; }
+  .reg-bar button { font: inherit; font-size: .85rem; padding: .3em .7em; cursor: pointer; background: transparent; color: inherit;
+    border: 1px solid var(--line-strong); border-radius: 5px; }
+  .reg-bar button:hover { background: var(--tint); }
+  .reg-bar .actions { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+  #reg-count { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .reg .pill-bar { font-size: .88rem; }
+  .reg .pill-bar a[aria-current=true] { background: rgba(128,128,128,.28); }
+  .reg .jump-nav { margin: 1rem 0 .4rem; border-bottom: none; padding-bottom: 0; }
+
+  .reg h2.reg-group { font-size: 1.2rem; margin: 1.6rem 0 .5rem; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .reg h2.reg-group small { font-size: .78rem; font-weight: 400; opacity: var(--muted); }
+  table.reg-table { display: table; width: 100%; border-collapse: collapse; font-size: .88rem; margin: 0 0 .5rem; border: 1px solid var(--line); table-layout: auto; }
+  table.reg-table th { text-align: left; font-size: .7rem; letter-spacing: .05em; text-transform: uppercase; font-weight: 600; padding: .5em .6em; background: var(--tint); border-bottom: 1px solid var(--line-strong); }
+  table.reg-table td { padding: .55em .6em; vertical-align: top; border: none; border-bottom: 1px solid var(--line); }
+  table.reg-table tr.group-start td { border-top: 2px solid var(--line-strong); }
+  td.c-inst { width: 19%; font-weight: 600; }
+  td.c-inst .sec { display: block; font-weight: 400; font-size: .76rem; opacity: var(--muted); }
+  td.c-doc { width: 36%; }
+  td.c-doc .title { font-weight: 600; }
+  td.c-date { width: 12%; font-variant-numeric: tabular-nums; font-size: .82rem; }
+  td.c-date .upd { display: block; opacity: var(--muted); font-size: .77rem; margin-top: .15em; }
+  td.c-type, td.c-status, td.c-scope { font-size: .82rem; }
+  td.c-status { min-width: 7em; }
+  button.toggle { all: unset; cursor: pointer; display: block; margin-top: .25em; font-size: .78rem; text-decoration: underline; opacity: .8; }
+  button.toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .dot { display: inline-block; width: .55em; height: .55em; border-radius: 50%; margin-right: .4em; background: rgba(128,128,128,.5); }
+  .dot.Final { background: #2e7d4f; } .dot.Provisional { background: #b0631c; } .dot.Draft { background: #6b5b95; }
+  .dot.Living { background: #2b6e7a; } .dot.Superseded { background: #8a8f98; }
+  .tag { display: inline-block; white-space: nowrap; font-size: .76rem; padding: .12em .5em; border-radius: 4px; background: rgba(128,128,128,.14); }
+  .tag.a-Public { background: rgba(46,125,79,.16); } .tag.a-Restricted { background: rgba(176,99,28,.18); }
+  .tag.a-None { background: rgba(128,128,128,.16); } .tag.a-Unverified { background: rgba(107,91,149,.18); }
+  tr.detail td { background: var(--tint); padding: .85em 1em 1em; }
+  .detail p { margin: 0 0 .7em; max-width: 80ch; }
+  .detail dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .55rem 1.5rem; margin: 0 0 .7em; }
+  .detail dt { font-size: .7rem; letter-spacing: .05em; text-transform: uppercase; opacity: .7; }
+  .detail dd { margin: 0; overflow-wrap: anywhere; }
+  .detail .m-only { display: none; }
+  .reg-empty { padding: 2rem 0; text-align: center; opacity: .75; }
+  .reg-legend { display: flex; flex-wrap: wrap; gap: .35rem 1.2rem; font-size: .8rem; margin: .4rem 0 0; }
+
+  @media (max-width: 760px) {
+    .site-header .wrapper, .page-content .wrapper, .site-footer .wrapper { padding-left: 16px; padding-right: 16px; }
+    table.reg-table, table.reg-table tbody, table.reg-table tr, table.reg-table td { display: block; width: auto; }
+    table.reg-table { border: none; }
+    table.reg-table thead { display: none; }
+    table.reg-table tr.doc { border: 1px solid var(--line); border-radius: 8px; padding: .65rem .75rem; margin-bottom: .55rem; }
+    table.reg-table tr.doc.group-start td { border-top: none; }
+    table.reg-table td { padding: .12rem 0; border: none; }
+    td.c-date, td.c-status, td.c-scope { display: none !important; }
+    td.c-type, td.c-access { display: inline-block !important; margin: .3rem .4rem 0 0; }
+    tr.doc:not(.group-start) td.c-inst:empty { display: none; }
+    table.reg-table tr.detail { margin: -.45rem 0 .55rem; border: 1px solid var(--line); border-top: none; border-radius: 0 0 8px 8px; }
+    tr.detail td { padding: .7rem .75rem; }
+    .detail .m-only { display: block; }
+  }
+</style>
+
+<div class="reg">
+
+<p class="reg-lede">A searchable record of what Canada's public universities and university-level institutions have published about artificial intelligence: policies, guidelines, reports, strategies and frameworks, with when each was issued and last updated. Institutions where nothing could be found are listed too, because the absence is part of the picture.</p>
+
+<div class="reg-stats" id="reg-stats"></div>
+
+<details class="reg-method">
+  <summary>What's covered and how it was compiled</summary>
+  <ul id="reg-method-list">
+    <li><b>Coverage:</b> public universities in every province and Yukon, plus their federated and affiliated university colleges and First Nations University of Canada. Colleges, polytechnics, CEGEPs, private institutions and stand-alone theological schools are not included. (Canada's northern territories other than Yukon have no university.)</li>
+    <li><b>Documents:</b> institution-level items and those from central offices (provost, senate, teaching centre, integrity, IT, research, graduate studies). A faculty-level item appears only when it is substantial, and each institution's list is limited to its most significant items.</li>
+    <li><b>Dates:</b> "Issued" is when a source says the document was first issued, approved or published. "Updated" appears only when the document or page states a revision date. Nothing is inferred from file names or web addresses.</li>
+    <li><b>Document type</b> is assigned from the document's title and reviewed in part, so treat it as a guide. <b>Access</b> marks whether a document is open, behind a login, or could not be confirmed directly.</li>
+    <li><b>How it was made:</b> compiled with AI-assisted web research that searched each institution's site and opened the sources where possible. "None found" means no public document was located, not that none exists. Corrections are welcome: <a href="mailto:bgupta.bio@gmail.com?subject=AI%20Register%20correction">email me</a>.</li>
+  </ul>
+</details>
+
+<div class="reg-controls">
+  <label for="f-q">Search</label>
+  <input type="search" id="f-q" placeholder="Institution, document, committee or keyword (e.g. TMU, senate, lignes directrices)" autocomplete="off">
+  <div class="reg-filters">
+    <div><label for="f-sector">Institution type</label><select id="f-sector"></select></div>
+    <div><label for="f-type">Document type</label><select id="f-type"></select></div>
+    <div><label for="f-when">Issued or updated</label><select id="f-when"></select></div>
+    <div><label for="f-status">Status</label><select id="f-status"></select></div>
+    <div><label for="f-access">Access</label><select id="f-access"></select></div>
+    <div><label for="f-sort">Sort by</label><select id="f-sort">
+      <option value="prov">Province</option>
+      <option value="az">Institution A to Z</option>
+      <option value="new">Most recent first</option>
+    </select></div>
+  </div>
+</div>
+
+<nav class="jump-nav" aria-label="Filter by province or territory">
+  <span class="jump-label">Province or territory</span>
+  <div class="pill-bar" id="f-prov"></div>
+</nav>
+
+<div class="reg-legend">
+  <span><span class="tag a-Public">Public</span> open, no login</span>
+  <span><span class="tag a-Restricted">Restricted</span> exists, behind a login</span>
+  <span><span class="tag a-Unverified">Unverified</span> known only from a secondary source or a blocked page</span>
+  <span><span class="tag a-None">None found</span> no public document located</span>
+</div>
+
+<div class="reg-bar">
+  <span id="reg-count" role="status" aria-live="polite">Loading…</span>
+  <span class="actions">
+    <button type="button" id="b-clear">Clear filters</button>
+    <button type="button" id="b-expand">Expand all</button>
+    <button type="button" id="b-collapse">Collapse all</button>
+    <button type="button" id="b-csv">Download this view (CSV)</button>
+    <a href="register.csv">Full CSV</a>
+    <a href="register.json">Full JSON</a>
+  </span>
+</div>
+
+<noscript><p>The interactive table needs JavaScript. The full register is available as <a href="register.csv">CSV</a> or <a href="register.json">JSON</a>.</p></noscript>
+
+<div id="reg-results"></div>
+<p class="reg-empty" id="reg-empty" hidden>Nothing matches. Try fewer words, or clear the filters.</p>
+
+</div>
+
+<script>
+(function () {
+  var DATA_URL = "register.json";
+  var $ = function (id) { return document.getElementById(id); };
+  var els = { q: $('f-q'), sector: $('f-sector'), type: $('f-type'), when: $('f-when'), status: $('f-status'), access: $('f-access'), sort: $('f-sort') };
+  var rows = [], meta = {}, open = {}, prov = '';
+  var SECTOR_BODY = 'Sector and government bodies';
+
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  // Same folding idea as the site's search page: case, accents and quote or dash variants don't matter.
+  function fold(s) {
+    return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '')
+      .replace(/[‘’ʼ]/g, "'").replace(/[–—]/g, '-').toLowerCase();
+  }
+  function safeUrl(u) { return /^https?:\/\//i.test(u || '') ? u : ''; }
+  function domain(u) { var m = /^https?:\/\/(?:www\.)?([^\/]+)/i.exec(u || ''); return m ? m[1] : ''; }
+  function options(sel, list, allLabel) {
+    sel.innerHTML = '<option value="">' + esc(allLabel) + '</option>' + list.map(function (v) {
+      var val = Array.isArray(v) ? v[0] : v, lab = Array.isArray(v) ? v[1] : v;
+      return '<option value="' + esc(val) + '">' + esc(lab) + '</option>';
+    }).join('');
+  }
+  function uniq(key, order) {
+    var seen = {}; rows.forEach(function (r) { seen[r[key]] = (seen[r[key]] || 0) + 1; });
+    var ks = Object.keys(seen);
+    if (order) ks.sort(function (a, b) { var i = order.indexOf(a), j = order.indexOf(b); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || a.localeCompare(b, 'fr'); });
+    else ks.sort(function (a, b) { return a.localeCompare(b, 'fr'); });
+    return ks.map(function (k) { return [k, k + ' (' + seen[k] + ')']; });
+  }
+
+  var WHEN = [['recent', ''], ['y2026', '2026'], ['y2025', '2025'], ['y2024', '2024'], ['older', '2023 or earlier'], ['undated', 'Undated']];
+  function matchWhen(r, w) {
+    var d = r.latest || '';
+    if (w === 'undated') return !d && !r.none;
+    if (!d) return false;
+    if (w === 'recent') return d >= meta.recentSince;
+    if (w === 'older') return d < '2024';
+    return d.slice(0, 4) === w.slice(1);
+  }
+
+  function filtered() {
+    var terms = fold(els.q.value).split(/\s+/).filter(function (t) { return t.length > 0; });
+    return rows.filter(function (r) {
+      if (prov && r.province !== prov) return false;
+      if (els.sector.value && r.sector !== els.sector.value) return false;
+      if (els.type.value && r.documentType !== els.type.value) return false;
+      if (els.status.value && r.status !== els.status.value) return false;
+      if (els.access.value && r.accessLabel !== els.access.value) return false;
+      if (els.when.value && !matchWhen(r, els.when.value)) return false;
+      for (var i = 0; i < terms.length; i++) if (r._s.indexOf(terms[i]) < 0) return false;
+      return true;
+    });
+  }
+
+  function rowHtml(r, prevInst) {
+    var first = r.institution !== prevInst, url = safeUrl(r.url), isOpen = !!open[r.id];
+    var title = url && !r.none ? '<a class="title" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(r.document) + '</a>' : '<span class="title">' + esc(r.document) + '</span>';
+    var dot = (r.status || '').split(/[ \/]/)[0];
+    var upd = r.lastUpdated ? '<span class="upd">Updated ' + esc(r.lastUpdated) + '</span>' : '';
+    var h = '<tr class="doc' + (first ? ' group-start' : '') + '">' +
+      '<td class="c-inst">' + (first ? esc(r.institution) + '<span class="sec">' + esc(r.sectorShort) + '</span>' : '') + '</td>' +
+      '<td class="c-doc">' + title +
+        '<button type="button" class="toggle" data-id="' + esc(r.id) + '" aria-expanded="' + isOpen + '">' + (isOpen ? 'Hide details' : 'Details') + '</button></td>' +
+      '<td class="c-type"><span class="tag">' + esc(r.documentType) + '</span></td>' +
+      '<td class="c-date">' + esc(r.none ? '—' : r.dateClean) + upd + '</td>' +
+      '<td class="c-status">' + (r.none ? '—' : '<span class="dot ' + esc(dot) + '"></span>' + esc(r.status)) + '</td>' +
+      '<td class="c-scope">' + esc(r.none ? '—' : r.scope) + '</td>' +
+      '<td class="c-access"><span class="tag a-' + esc(r.accessLabel.split(' ')[0]) + '" title="' + esc(r.access) + '">' + esc(r.accessLabel) + '</span></td></tr>';
+    if (isOpen) h += detailHtml(r);
+    return h;
+  }
+  function fact(k, v, cls) { return v ? '<div' + (cls ? ' class="' + cls + '"' : '') + '><dt>' + esc(k) + '</dt><dd>' + v + '</dd></div>' : ''; }
+  function linkify(s) { return esc(s).replace(/https?:\/\/[^\s;,)]+/g, function (u) { return '<a href="' + u + '" target="_blank" rel="noopener">' + u + '</a>'; }); }
+  function detailHtml(r) {
+    var url = safeUrl(r.url);
+    return '<tr class="detail"><td colspan="7"><div class="detail">' +
+      (r.overview ? '<p>' + esc(r.overview) + '</p>' : '') + '<dl>' +
+      fact('Issued', r.none ? '' : esc(r.dateRaw || r.dateClean), 'm-only') +
+      fact('Last updated', esc(r.lastUpdatedRaw || ''), 'm-only') +
+      fact('Status', r.none ? '' : esc(r.status), 'm-only') +
+      fact('Scope', r.none ? '' : esc(r.scope), 'm-only') +
+      fact('Author or committee', esc(r.author)) + fact('Purpose', esc(r.purpose)) +
+      fact('Access detail', linkify(r.access)) + fact('Language', esc(r.language)) +
+      fact('Notes', linkify(r.notes)) +
+      fact('Institution website', safeUrl(r.website) ? '<a href="' + esc(r.website) + '" target="_blank" rel="noopener">' + esc(domain(r.website)) + '</a>' : '') +
+      fact('Last checked', esc(r.lastVerified)) + '</dl>' +
+      (url && !r.none ? '<a href="' + esc(url) + '" target="_blank" rel="noopener">View source (' + esc(domain(url)) + ') &rarr;</a>' : '') +
+      '</div></td></tr>';
+  }
+  var HEAD = '<thead><tr><th>Institution</th><th>Document</th><th>Type</th><th>Issued</th><th>Status</th><th>Scope</th><th>Access</th></tr></thead>';
+  function table(list) {
+    var prev = null, b = '';
+    list.forEach(function (r) { b += rowHtml(r, prev); prev = r.institution; });
+    return '<table class="reg-table">' + HEAD + '<tbody>' + b + '</tbody></table>';
+  }
+  function byName(a, b) { return a.institution.localeCompare(b.institution, 'fr') || (b.latest || '').localeCompare(a.latest || '') || a.document.localeCompare(b.document, 'fr'); }
+
+  function render() {
+    var list = filtered(), out = '', n = {}, sort = els.sort.value;
+    list.forEach(function (r) { n[r.institution] = 1; });
+    var nInst = Object.keys(n).length;
+    $('reg-count').textContent = list.length + (list.length === 1 ? ' row' : ' rows') + ' from ' + nInst + (nInst === 1 ? ' institution or body' : ' institutions or bodies');
+    if (sort === 'prov') {
+      meta.provinces.forEach(function (p) {
+        var g = list.filter(function (r) { return r.province === p; }).sort(byName);
+        if (!g.length) return;
+        var ins = {}; g.forEach(function (r) { ins[r.institution] = 1; });
+        out += '<h2 class="reg-group"><span>' + esc(p) + '</span><small>' + Object.keys(ins).length + ' listed, ' + g.filter(function (r) { return !r.none; }).length + ' documents</small></h2>' + table(g);
+      });
+    } else if (sort === 'az') {
+      out = list.length ? table(list.slice().sort(byName)) : '';
+    } else {
+      out = list.length ? table(list.slice().sort(function (a, b) { return (b.latest || '').localeCompare(a.latest || '') || byName(a, b); })) : '';
+    }
+    $('reg-results').innerHTML = out;
+    $('reg-empty').hidden = list.length > 0;
+    writeUrl();
+    return list;
+  }
+
+  function pills() {
+    var cnt = {}; rows.forEach(function (r) { (cnt[r.province] = cnt[r.province] || {})[r.institution] = 1; });
+    var html = '<a href="#" data-p="" aria-current="' + (!prov) + '">All</a>' + meta.provinces.map(function (p) {
+      return '<a href="#" data-p="' + esc(p) + '" aria-current="' + (prov === p) + '">' + esc(p) + ' <span class="n">' + Object.keys(cnt[p] || {}).length + '</span></a>';
+    }).join('');
+    $('f-prov').innerHTML = html;
+  }
+  function writeUrl() {
+    var p = new URLSearchParams();
+    if (els.q.value) p.set('q', els.q.value);
+    if (prov) p.set('province', prov);
+    ['sector', 'type', 'when', 'status', 'access'].forEach(function (k) { if (els[k].value) p.set(k, els[k].value); });
+    if (els.sort.value !== 'prov') p.set('sort', els.sort.value);
+    var s = p.toString();
+    try { history.replaceState(null, '', location.pathname + (s ? '?' + s : '')); } catch (e) {}
+  }
+  function readUrl() {
+    var p = new URLSearchParams(location.search);
+    els.q.value = p.get('q') || '';
+    prov = p.get('province') || '';
+    ['sector', 'type', 'when', 'status', 'access', 'sort'].forEach(function (k) { if (p.get(k)) els[k].value = p.get(k); });
+  }
+  function csvCell(v) { v = v == null ? '' : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+  function downloadView() {
+    var cols = [['province', 'Province or territory'], ['sector', 'Institution type'], ['institution', 'Institution'], ['document', 'Document'], ['documentType', 'Document type'], ['dateClean', 'Issued'], ['lastUpdated', 'Last updated'], ['status', 'Status'], ['scope', 'Scope'], ['accessLabel', 'Access'], ['overview', 'Overview'], ['author', 'Author or committee'], ['purpose', 'Purpose'], ['url', 'URL'], ['notes', 'Notes'], ['language', 'Language'], ['lastVerified', 'Last checked']];
+    var lines = [cols.map(function (c) { return csvCell(c[1]); }).join(',')];
+    filtered().forEach(function (r) { lines.push(cols.map(function (c) { return csvCell(r[c[0]]); }).join(',')); });
+    var blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'ai-register-view.csv';
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+
+  fetch(DATA_URL).then(function (r) { return r.json(); }).then(function (data) {
+    meta = data.meta; rows = data.rows;
+    rows.forEach(function (r) {
+      r._s = fold([r.institution, (r.aliases || []).join(' '), r.document, r.documentType, r.sector, r.province, r.overview, r.author, r.purpose, r.notes, r.dateClean, r.lastUpdated, r.status].join(' '));
+    });
+    $('reg-stats').innerHTML = [[meta.institutions, 'institutions scanned'], [meta.withDocuments, 'with at least one document'], [meta.documents, 'documents listed'], [meta.none, 'none found'], [meta.scanLabel, 'last full scan']].map(function (s) {
+      return '<div><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>';
+    }).join('');
+    options(els.sector, uniq('sector', meta.sectors), 'All types');
+    options(els.type, uniq('documentType', meta.types), 'All document types');
+    options(els.status, uniq('status', meta.statuses), 'Any status');
+    options(els.access, uniq('accessLabel', ['Public', 'Restricted', 'Unverified', 'None found']), 'Any access');
+    WHEN[0][1] = 'Since ' + meta.recentLabel;
+    options(els.when, WHEN, 'Any date');
+    readUrl(); pills(); render();
+  }).catch(function () {
+    $('reg-count').textContent = 'The register could not be loaded. The CSV and JSON links still work.';
+  });
+
+  var t;
+  els.q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(render, 130); });
+  ['sector', 'type', 'when', 'status', 'access', 'sort'].forEach(function (k) { els[k].addEventListener('change', render); });
+  $('f-prov').addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-p]'); if (!a) return;
+    e.preventDefault(); prov = a.getAttribute('data-p'); pills(); render();
+  });
+  $('b-clear').addEventListener('click', function () {
+    els.q.value = ''; prov = ''; ['sector', 'type', 'when', 'status', 'access'].forEach(function (k) { els[k].value = ''; }); els.sort.value = 'prov';
+    pills(); render();
+  });
+  $('b-expand').addEventListener('click', function () { filtered().forEach(function (r) { open[r.id] = 1; }); render(); });
+  $('b-collapse').addEventListener('click', function () { open = {}; render(); });
+  $('b-csv').addEventListener('click', downloadView);
+  $('reg-results').addEventListener('click', function (e) {
+    var b = e.target.closest('button.toggle'); if (!b) return;
+    var id = b.getAttribute('data-id'), tr = b.closest('tr'), r = rows.filter(function (x) { return x.id === id; })[0];
+    if (open[id]) { delete open[id]; tr.nextElementSibling.remove(); b.textContent = 'Details'; b.setAttribute('aria-expanded', 'false'); }
+    else { open[id] = 1; tr.insertAdjacentHTML('afterend', detailHtml(r)); b.textContent = 'Hide details'; b.setAttribute('aria-expanded', 'true'); }
+  });
+})();
+</script>
