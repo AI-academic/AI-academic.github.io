@@ -1,5 +1,5 @@
 ---
-title: "Université Laval surveys its community on AI after its November AI Forum"
+title: "Canada's Université Laval surveys its community on AI after its November AI Forum"
 date: 2026-11-23
 briefing: 2026-11-27
 slug: laval-ai-community-survey
