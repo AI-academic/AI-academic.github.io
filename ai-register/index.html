@@ -121,7 +121,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
 
 <div class="reg">
 
-<p class="reg-lede">A searchable record of Canadian public universities and university-level institutions that have published AI policies, guidelines, reports, strategies and frameworks. Each entry includes issue date and last updated. Few institutions showed no public information and they are listed as such.</p>
+<p class="reg-lede">A searchable record of what Canada's public universities and university-level institutions have published about artificial intelligence: policies, guidelines, reports, strategies and frameworks, with when each was issued and last updated. Institutions where nothing could be found are listed too, because the absence is part of the picture.</p>
 
 <div class="reg-stats" id="reg-stats"></div>
 
@@ -206,8 +206,12 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
       return '<option value="' + esc(val) + '">' + esc(lab) + '</option>';
     }).join('');
   }
-  function uniq(key, order) {
-    var seen = {}; rows.forEach(function (r) { seen[r[key]] = (seen[r[key]] || 0) + 1; });
+  function uniq(key, order, byInst) {
+    var seen = {}, inst = {};
+    rows.forEach(function (r) {
+      if (byInst) { var k = r[key] + '\u0000' + r.institution; if (inst[k]) return; inst[k] = 1; }
+      seen[r[key]] = (seen[r[key]] || 0) + 1;
+    });
     var ks = Object.keys(seen);
     if (order) ks.sort(function (a, b) { var i = order.indexOf(a), j = order.indexOf(b); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j) || a.localeCompare(b, 'fr'); });
     else ks.sort(function (a, b) { return a.localeCompare(b, 'fr'); });
@@ -344,7 +348,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{ou
     $('reg-stats').innerHTML = [[meta.institutions, 'institutions scanned'], [meta.withDocuments, 'with at least one document'], [meta.documents, 'documents listed'], [meta.none, 'none found'], [meta.scanLabel, 'last full scan']].map(function (s) {
       return '<div><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></div>';
     }).join('');
-    options(els.sector, uniq('sector', meta.sectors), 'All types');
+    options(els.sector, uniq('sector', meta.sectors, true), 'All types');
     options(els.type, uniq('documentType', meta.types), 'All document types');
     options(els.status, uniq('status', meta.statuses), 'Any status');
     options(els.access, uniq('accessLabel', ['Public', 'Restricted', 'Unverified', 'None found']), 'Any access');
