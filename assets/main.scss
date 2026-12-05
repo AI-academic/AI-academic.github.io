@@ -1,0 +1,13 @@
+---
+---
+@import "minima";
+
+/* Header: title row + menu row; distinct Search pill (header and footer) */
+.site-header { min-height: 0; }
+.site-header .site-title { float: none; display: inline-block; line-height: 1.3; padding: 14px 0 12px; }
+.site-nav-row { border-top: 1px solid #e8e8e8; }
+.site-nav-row .wrapper { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px; padding-top: 7px; padding-bottom: 7px; }
+.site-nav-row .page-link { color: #111; line-height: 1.7; }
+.search-link { display: inline-flex; align-items: center; gap: 5px; padding: 1px 11px; border: 1px solid #c9c9c9; border-radius: 999px; white-space: nowrap; }
+.site-nav-row .search-link { margin-left: auto; }
+.search-link:hover { text-decoration: none; background: #f3f3f3; }
