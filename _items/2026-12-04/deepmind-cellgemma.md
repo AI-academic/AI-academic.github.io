@@ -11,4 +11,4 @@ sources:
   - label: "Google DeepMind: introducing CellGemma"
     url: "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/"
 ---
-CellGemma lets researchers test how human cells might respond to drugs and genetic changes on a computer before running lab experiments. It is free to download and use, and it runs on a single workstation. Google reports strong results, including help in finding drugs that made thyroid cancer cells vulnerable to an immunotherapy. The open licence is an immediate benefit to university biomedical labs. The performance claims are Google's own until others test them.
+CellGemma lets researchers test how human cells might respond to drugs and genetic changes on a computer before running lab experiments. It is free to download and use, and it runs on a single workstation. Google reports strong results, including help in finding drugs that made thyroid cancer cells vulnerable to an immunotherapy. The open licence is an immediate benefit to university biomedical labs.
