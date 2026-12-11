@@ -32,6 +32,8 @@
   kind: university
 "Carleton University":
   kind: university
+"City St George's, University of London":
+  kind: university
 "Columbia University":
   kind: university
 "Concordia University":
@@ -86,11 +88,17 @@
   kind: university
 "Newcastle University":
   kind: university
+"North Dakota State University":
+  kind: university
+"North Dakota University System":
+  kind: university
 "Northeastern University":
   kind: university
 "Northwestern University":
   kind: university
 "Ohio State University":
+  kind: university
+"Ontario Tech University":
   kind: university
 "Penn State":
   kind: university
@@ -162,7 +170,13 @@
   kind: university
 "University of Minnesota":
   kind: university
+"University of North Dakota":
+  kind: university
 "University of Northampton":
+  kind: university
+"University of Nottingham":
+  kind: university
+"University of Oregon":
   kind: university
 "University of Ottawa":
   kind: university
@@ -214,6 +228,8 @@
   kind: research
 "CIFAR":
   kind: research
+"CMC Microsystems":
+  kind: research
 "Council of Canadian Academies":
   kind: research
 "DFKI":
@@ -234,6 +250,8 @@
   kind: research
 "National Computational Infrastructure":
   kind: research
+"Ontario Shores Centre for Mental Health Sciences":
+  kind: research
 "Pawsey Supercomputing Research Centre":
   kind: research
 "Pew Research Center":
@@ -245,6 +263,8 @@
 "AI Security Institute":
   kind: government
 "Canada Foundation for Innovation":
+  kind: government
+"Canadian AI Safety Institute":
   kind: government
 "CanNor":
   kind: government
@@ -288,6 +308,8 @@
   kind: government
 "MHRA":
   kind: government
+"National Cyber Security Centre":
+  kind: government
 "National Science Foundation":
   kind: government
 "Natural Resources Canada":
@@ -326,6 +348,8 @@
   kind: association
 "Alberta Teachers' Association":
   kind: association
+"American Association of University Professors":
+  kind: association
 "Association of University Presses":
   kind: association
 "Canadian Association of Research Libraries":
@@ -338,6 +362,8 @@
   kind: association
 "CUPE 3903":
   kind: association
+"eCampusOntario":
+  kind: association
 "EDUCAUSE":
   kind: association
 "Federation of Canadian Municipalities":
@@ -349,6 +375,8 @@
 "Jisc":
   kind: association
 "Lilly Endowment":
+  kind: association
+"Linux Foundation":
   kind: association
 "Mitacs":
   kind: association
@@ -390,6 +418,8 @@
   kind: company
 "e& UAE":
   kind: company
+"EAB":
+  kind: company
 "Encoura Eduventures Research":
   kind: company
 "Gallup":
@@ -405,6 +435,8 @@
 "iLands":
   kind: company
 "KPMG Canada":
+  kind: company
+"Manaferra":
   kind: company
 "Microsoft":
   kind: company
