@@ -108,7 +108,7 @@ def label(issue, count):
     number = issue_dates().index(issue) + 1
     d = date.fromisoformat(issue)
     when = f"{d.strftime('%B')} {d.day}, {d.year}"
-    return f"Issue {number} · {when} · {count} update{'' if count == 1 else 's'}"
+    return f"AI news for higher education · Issue {number} · {when}"
 
 
 def wait_for(url):
