@@ -129,8 +129,18 @@ def wait_for(url):
 
 def bodies(issue, note, stories, url, subject):
     order = sections()
-    text = [subject, "", note] if note else [subject, ""]
+    links = [
+        ("AI News for Higher Education website", f"{SITE_URL}/"),
+        ("Subscribe or unsubscribe", f"{SITE_URL}/subscribe/"),
+    ]
+    text = [subject, ""] + [f"{name}: {link}" for name, link in links] + [""]
+    text += [note] if note else []
     html = [f"<h2 style='margin:0 0 .3em'>{subject}</h2>"]
+    html.append(
+        "<p style='margin:0 0 1em;font-size:13px;color:#555'>"
+        + "<br>".join(f"{name}: <a href='{link}'>{link}</a>" for name, link in links)
+        + "</p>"
+    )
     if note:
         html.append(f"<p>{note}</p>")
 
