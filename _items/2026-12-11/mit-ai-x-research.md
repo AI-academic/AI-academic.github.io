@@ -11,4 +11,4 @@ sources:
   - label: "Announcing the AI + X cross-Institute research efforts (MIT letter to the community)"
     url: "https://orgchart.mit.edu/letters/announcing-ai-x-cross-institute-research-efforts"
 ---
-MIT's deans announced five cross-institute research efforts under the AI Research Exchange: AI + Science, AI + Engineering, AI + Management, AI + Humanity and AI + Design. The exchange will fund cross-cutting research that uses AI, with details due in January.
+MIT's deans announced five cross-institute research efforts under the AI Research Exchange: AI + Science, AI + Engineering, AI + Management, AI + Humanity and AI + Design. The exchange will fund cross-cutting research that uses AI. The details will be released in January 2027.
