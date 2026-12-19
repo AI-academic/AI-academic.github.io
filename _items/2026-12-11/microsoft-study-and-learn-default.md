@@ -8,7 +8,7 @@ tags: [tools, teaching, governance]
 organizations:
   - "Microsoft"
 sources:
-  - label: "Message center MC1579695: Study and Learn agent preselected for students in higher education (third-party mirror)"
+  - label: "Message center MC1579695: Study and Learn agent preselected for students in higher education"
     url: "https://mc.merill.net/message/MC1579695"
   - label: "What's New in Microsoft EDU, December 2026: the setting that locks students to Study and Learn"
     url: "https://techcommunity.microsoft.com/blog/educationblog/whats-new-in-microsoft-edu---december-2026/4576019"
