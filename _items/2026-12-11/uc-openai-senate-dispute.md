@@ -1,5 +1,5 @@
 ---
-title: "UC faculty say they were sidelined on the OpenAI deal; administrators say it wasn't theirs to approve"
+title: "UC faculty say they were sidelined on the OpenAI deal"
 date: 2026-12-10
 briefing: 2026-12-11
 slug: uc-openai-senate-dispute
