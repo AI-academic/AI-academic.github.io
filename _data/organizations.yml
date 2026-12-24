@@ -30,6 +30,8 @@
   kind: university
 "California State University":
   kind: university
+"Caltech":
+  kind: university
 "Carleton University":
   kind: university
 "Carnegie Mellon University":
@@ -57,6 +59,8 @@
 "Indian Institute of Science":
   kind: university
 "Memorial University of Newfoundland":
+  kind: university
+"Stony Brook University":
   kind: university
 "UC San Diego":
   kind: university
@@ -146,6 +150,8 @@
   kind: university
 "Université Laval":
   kind: university
+"Université TÉLUQ":
+  kind: university
 "University College London":
   kind: university
 "University of Alabama":
@@ -161,6 +167,8 @@
 "University of Calicut":
   kind: university
 "University of California":
+  kind: university
+"University of Cape Town":
   kind: university
 "University of Chicago":
   kind: university
@@ -230,6 +238,8 @@
   kind: university
 
 # --- research ---
+"AI Singapore":
+  kind: research
 "Amii":
   kind: research
 "Ankabut":
@@ -255,6 +265,8 @@
 "Inria":
   kind: research
 "Institute for Advanced Study":
+  kind: research
+"Ithaka S+R":
   kind: research
 "LawZero":
   kind: research
@@ -294,6 +306,8 @@
   kind: government
 "Florida Board of Governors":
   kind: government
+"G20":
+  kind: government
 "Government of Alberta":
   kind: government
 "Government of Australia":
@@ -322,6 +336,8 @@
   kind: government
 "Inter-University Council for East Africa":
   kind: government
+"International Development Research Centre":
+  kind: government
 "MHRA":
   kind: government
 "National Cyber Security Centre":
@@ -333,6 +349,8 @@
 "NIST":
   kind: government
 "NSERC":
+  kind: government
+"OECD":
   kind: government
 "Office for Students":
   kind: government
@@ -410,13 +428,19 @@
   kind: association
 "Ontario Undergraduate Student Alliance":
   kind: association
+"OpenAI Foundation":
+  kind: association
 "Prosper Northwest Territories":
   kind: association
 "Quality Matters":
   kind: association
 "SAIR Foundation":
   kind: association
+"Schmidt Sciences":
+  kind: association
 "Science and Technology Australia":
+  kind: association
+"STM":
   kind: association
 "Teachers' Union of Ireland":
   kind: association
@@ -436,11 +460,15 @@
   kind: company
 "Anthropic":
   kind: company
+"Bell Canada":
+  kind: company
 "BoodleBox":
   kind: company
 "Bruce Power":
   kind: company
 "Cashmere":
+  kind: company
+"Cisco":
   kind: company
 "Clarivate":
   kind: company
@@ -479,6 +507,8 @@
 "Nvidia":
   kind: company
 "OpenAI":
+  kind: company
+"RBC":
   kind: company
 "ShanghaiRanking Consultancy":
   kind: company
