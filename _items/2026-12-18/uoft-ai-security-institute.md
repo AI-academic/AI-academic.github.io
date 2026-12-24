@@ -1,5 +1,5 @@
 ---
-title: "University of Toronto launches a $20M AI security institute with RBC and Bell"
+title: "University of Toronto creates a $20M AI security institute in partnership with RBC and Bell"
 date: 2026-12-14
 briefing: 2026-12-18
 slug: uoft-ai-security-institute
